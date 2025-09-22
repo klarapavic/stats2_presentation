@@ -1,0 +1,486 @@
+---
+title: "Presentation for Statistics 2"
+output:
+  html_document: default
+  pdf_document: default
+date: "2025-04-05"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+### Problem 55
+Let \( X_1, \ldots, X_n \) be i.i.d. uniform on \( [0, \theta] \).
+
+(a) Find the method of moments estimate of \( \theta \) and its mean and its variance.
+
+     For the uniform distribution \( \text{Uniform}(0, \theta) \), the first population moment (i.e., the expectation) is given by
+    \[
+    \mathbb{E}[X] = \frac{0 + \theta}{2} = \frac{\theta}{2}.
+    \]
+    The first sample moment is simply the sample mean:
+    \[
+    \bar{X} = \frac{1}{n} \sum_{i=1}^{n} X_i.
+    \]
+    The method of moments estimator is obtained by equating the two:
+    \[
+    \bar{X} = \frac{\theta}{2} \quad \Rightarrow \quad \hat{\theta}_{\text{MM}} = 2\bar{X}.
+    \]
+    This gives us the method of moments estimator:
+    \[
+    \hat{\theta}_{\text{MM}} = 2\bar{X}.
+    \]
+    
+    Next, we compute the mean and variance of this estimator. Since \( \hat{\theta}_{\text{MM}} = 2\bar{X} \), and using the linearity of expectation:
+    \[
+    \mathbb{E}[\hat{\theta}_{\text{MM}}] = 2\mathbb{E}[\bar{X}].
+    \]
+    Because the \( X_i \) are identically distributed,
+    \[
+    \mathbb{E}[\bar{X}] = \mathbb{E}[X] = \frac{\theta}{2},
+    \]
+    so
+    \[
+    \mathbb{E}[\hat{\theta}_{\text{MM}}] = 2 \cdot \frac{\theta}{2} = \theta.
+    \]
+    Thus, \( \hat{\theta}_{\text{MM}} \) is an unbiased estimator of \( \theta \).
+    
+    To compute the variance of \( \hat{\theta}_{\text{MM}} \), we use the fact that for i.i.d. random variables,
+    \[
+    \operatorname{Var}(\bar{X}) = \frac{\operatorname{Var}(X)}{n}.
+    \]
+    For \( X \sim \text{Uniform}(0, \theta) \), we have
+    \[
+    \operatorname{Var}(X) = \frac{\theta^2}{12},
+    \]
+    so
+    \[
+    \operatorname{Var}(\bar{X}) = \frac{\theta^2}{12n}.
+    \]
+    Then,
+    \[
+    \operatorname{Var}(\hat{\theta}_{\text{MM}}) = \operatorname{Var}(2\bar{X}) = 4 \cdot \operatorname{Var}(\bar{X}) = 4 \cdot \frac{\theta^2}{12n} = \frac{\theta^2}{3n}.
+    \]
+    
+    In conclusion, the method of moments estimator for \( \theta \) is \( \hat{\theta}_{\text{MM}} = 2\bar{X} \), it is unbiased with \( \mathbb{E}[\hat{\theta}_{\text{MM}}] = \theta \), and has variance
+    \[
+    \operatorname{Var}(\hat{\theta}_{\text{MM}}) = \frac{\theta^2}{3n}.
+    \]
+
+
+(b) Find the MLE of \( \theta \).
+    
+    The probability density function (pdf) of a uniform distribution on \( [0, \theta] \) is given by
+    \[
+    f(x; \theta) = 
+    \begin{cases}
+    \frac{1}{\theta} & \text{if } 0 \leq x \leq \theta, \\
+    0 & \text{otherwise}.
+    \end{cases}
+    \]
+    
+    Because the observations are independent, the joint likelihood function is the product of the individual densities:
+    \[
+    L(\theta) = \prod_{i=1}^{n} f(X_i; \theta).
+    \]
+    Substituting the form of the pdf, we get
+    \[
+    L(\theta) = \prod_{i=1}^{n} \frac{1}{\theta} \cdot \mathbb{1}_{\{0 \leq X_i \leq \theta\}} = \frac{1}{\theta^n} \cdot \mathbb{1}_{\{X_{(n)} \leq \theta\}},
+    \]
+    where \( X_{(n)} = \max\{X_1, X_2, \ldots, X_n\} \) is the maximum order statistic. This is because the likelihood is zero unless all \( X_i \) lie within the interval \( [0, \theta] \), which happens if and only if \( \theta \geq X_{(n)} \).
+    
+    So, the likelihood function simplifies to
+    \[
+    L(\theta) =
+    \begin{cases}
+    \frac{1}{\theta^n} & \text{if } \theta \geq X_{(n)}, \\
+    0 & \text{otherwise}.
+    \end{cases}
+    \]
+    
+    To find the MLE, we need to find the value of \( \theta \) that maximizes \( L(\theta) \). Note that \( \frac{1}{\theta^n} \) is a decreasing function of \( \theta \). Since the likelihood is only positive when \( \theta \geq X_{(n)} \), the likelihood is maximized when \( \theta \) is as small as possible within that range. Therefore, the MLE of \( \theta \) is
+    \[
+    \hat{\theta}_{\text{MLE}} = X_{(n)} = \max\{X_1, X_2, \ldots, X_n\}.
+    \]
+    
+    This is the value of \( \theta \) that makes the observed data most likely under the assumed model.
+
+
+(c) Find the sampling distribution of the MLE, and calculate its mean and variance. Compare the variance, the bias, and the mean squared error to those of the method of moments estimate.
+
+    We now study the sampling distribution of the maximum likelihood estimator \( \hat{\theta}_{\text{MLE}} = X_{(n)} \), where \( X_{(n)} = \max\{X_1, X_2, \ldots, X_n\} \) and \( X_1, \ldots, X_n \) are i.i.d. \( \text{Uniform}(0, \theta) \).
+    
+    To derive the sampling distribution, we first find the cumulative distribution function (CDF) of \( X_{(n)} \). For any \( x \in [0, \theta] \),
+    \[
+    F_{X_{(n)}}(x) = \mathbb{P}(X_{(n)} \leq x) = \mathbb{P}(X_1 \leq x, \ldots, X_n \leq x) = \left( \frac{x}{\theta} \right)^n.
+    \]
+    Differentiating this gives the probability density function (PDF):
+    \[
+    f_{X_{(n)}}(x) = \frac{d}{dx} F_{X_{(n)}}(x) = \frac{n x^{n-1}}{\theta^n}, \quad \text{for } 0 \leq x \leq \theta.
+    \]
+    This shows that \( X_{(n)} \) follows a Beta distribution scaled to the interval \( [0, \theta] \). More precisely,
+    \[
+    \frac{X_{(n)}}{\theta} \sim \text{Beta}(n, 1).
+    \]
+    
+    Next, we compute the expectation of \( X_{(n)} \):
+    \[
+    \mathbb{E}[X_{(n)}] = \int_0^\theta x \cdot \frac{n x^{n-1}}{\theta^n} \, dx = \frac{n}{\theta^n} \int_0^\theta x^n \, dx = \frac{n}{\theta^n} \cdot \frac{\theta^{n+1}}{n+1} = \frac{n\theta}{n+1}.
+    \]
+    
+    We also compute the second moment:
+    \[
+    \mathbb{E}[X_{(n)}^2] = \int_0^\theta x^2 \cdot \frac{n x^{n-1}}{\theta^n} \, dx = \frac{n}{\theta^n} \int_0^\theta x^{n+1} \, dx = \frac{n}{\theta^n} \cdot \frac{\theta^{n+2}}{n+2} = \frac{n\theta^2}{n+2}.
+    \]
+    
+    Then the variance is
+    \[
+    \operatorname{Var}(X_{(n)}) = \mathbb{E}[X_{(n)}^2] - \left( \mathbb{E}[X_{(n)}] \right)^2 = \frac{n\theta^2}{n+2} - \left( \frac{n\theta}{n+1} \right)^2.
+    \]
+    
+    We simplify the expression:
+    \[
+    \operatorname{Var}(X_{(n)}) = \theta^2 \left( \frac{n}{n+2} - \frac{n^2}{(n+1)^2} \right).
+    \]
+    Bringing both terms to a common denominator:
+    \[
+    \frac{n(n+1)^2 - n^2(n+2)}{(n+2)(n+1)^2}.
+    \]
+    Expanding:
+    \[
+    n(n+1)^2 = n(n^2 + 2n + 1) = n^3 + 2n^2 + n,
+    \quad
+    n^2(n+2) = n^3 + 2n^2,
+    \]
+    so the numerator becomes
+    \[
+    (n^3 + 2n^2 + n) - (n^3 + 2n^2) = n.
+    \]
+    Thus,
+    \[
+    \operatorname{Var}(X_{(n)}) = \theta^2 \cdot \frac{n}{(n+2)(n+1)^2}.
+    \]
+    
+    The bias of the MLE is
+    \[
+    \text{Bias}(\hat{\theta}_{\text{MLE}}) = \mathbb{E}[X_{(n)}] - \theta = \theta \left( \frac{n}{n+1} - 1 \right) = -\frac{\theta}{n+1}.
+    \]
+    
+    The mean squared error (MSE) is given by
+    \[
+    \operatorname{MSE}(\hat{\theta}_{\text{MLE}}) = \operatorname{Var}(\hat{\theta}_{\text{MLE}}) + \text{Bias}^2.
+    \]
+    Substituting the expressions:
+    \[
+    \operatorname{MSE}(\hat{\theta}_{\text{MLE}}) = \theta^2 \cdot \frac{n}{(n+2)(n+1)^2} + \left( \frac{\theta}{n+1} \right)^2 = \theta^2 \left( \frac{n + n + 2}{(n+2)(n+1)^2} \right) = \theta^2 \cdot \frac{2n + 2}{(n+2)(n+1)^2}.
+    \]
+    
+    We now compare these results to those of the method of moments estimator \( \hat{\theta}_{\text{MM}} = 2\bar{X} \). From part (a), we recall:
+    \[
+    \mathbb{E}[\hat{\theta}_{\text{MM}}] = \theta, \quad \operatorname{Var}(\hat{\theta}_{\text{MM}}) = \frac{\theta^2}{3n}, \quad \operatorname{MSE}(\hat{\theta}_{\text{MM}}) = \frac{\theta^2}{3n}.
+    \]
+    
+    To summarize:
+    
+    - The MLE is biased but has a lower variance than the method of moments estimator.
+    - The method of moments estimator is unbiased but has higher variance.
+    - The MLE generally has lower mean squared error for moderate to large \( n \), despite its bias.
+    
+```{r}
+# Load required library
+library(ggplot2)
+
+# Parameters
+theta <- 10           # True value of theta
+n <- 20               # Sample size
+n_sim <- 100000       # Number of bootstrap samples
+
+# Simulate data
+set.seed(42)
+mle_vals <- numeric(n_sim)
+mom_vals <- numeric(n_sim)
+
+for (i in 1:n_sim) {
+  x <- runif(n, 0, theta)
+  mle_vals[i] <- max(x)           # MLE: max(X)
+  mom_vals[i] <- 2 * mean(x)      # MOM: 2 * mean(X)
+}
+
+# Combine into a data frame
+estimates_df <- data.frame(
+  estimate = c(mle_vals, mom_vals),
+  method = factor(rep(c("MLE (max)", "MOM (2 * mean)"), each = n_sim))
+)
+
+# Plot histograms
+ggplot(estimates_df, aes(x = estimate, fill = method)) +
+  geom_histogram(alpha = 0.6, bins = 80, position = "identity") +
+  geom_vline(xintercept = theta, color = "black", linetype = "dashed", size = 1) +
+  facet_wrap(~method, scales = "free") +
+  labs(
+    title = "Sampling Distributions of MLE and Method of Moments Estimators",
+    subtitle = paste("n =", n, ", θ =", theta, ",", n_sim, "simulations"),
+    x = "Estimated θ",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+
+```
+
+```{r}
+# Load required libraries
+library(ggplot2)
+library(dplyr)
+
+# Parameters
+theta <- 10            # True value of θ
+n <- 20                # Sample size
+n_sim <- 100000        # Number of simulations
+
+# Simulate data
+set.seed(42)
+mle_vals <- numeric(n_sim)
+mom_vals <- numeric(n_sim)
+
+for (i in 1:n_sim) {
+  x <- runif(n, 0, theta)
+  mle_vals[i] <- max(x)          # MLE estimator
+  mom_vals[i] <- 2 * mean(x)     # Method of Moments estimator
+}
+
+# Combine estimates into one data frame
+estimates_df <- data.frame(
+  estimate = c(mle_vals, mom_vals),
+  method = factor(rep(c("MLE (max)", "MOM (2 * mean)"), each = n_sim))
+)
+
+# ---- Theoretical Densities ----
+
+# 1. MLE: max(X) ~ θ * Beta(n, 1)
+x_vals_mle <- seq(0, theta, length.out = 500)
+mle_density <- data.frame(
+  estimate = x_vals_mle,
+  density = dbeta(x_vals_mle / theta, shape1 = n, shape2 = 1) / theta,
+  method = "MLE (max)"
+)
+
+# 2. MOM: 2 * mean(X) ≈ Normal(θ, θ² / (3n))
+mu_mom <- theta
+var_mom <- theta^2 / (3 * n)
+x_vals_mom <- seq(min(mom_vals), max(mom_vals), length.out = 500)
+mom_density <- data.frame(
+  estimate = x_vals_mom,
+  density = dnorm(x_vals_mom, mean = mu_mom, sd = sqrt(var_mom)),
+  method = "MOM (2 * mean)"
+)
+
+# Combine both densities
+density_df <- bind_rows(mle_density, mom_density)
+
+# ---- Plotting ----
+
+ggplot(estimates_df, aes(x = estimate, fill = method)) +
+  geom_histogram(aes(y = ..density..), bins = 80, alpha = 0.5, position = "identity") +
+  geom_line(data = density_df, aes(x = estimate, y = density, color = method), linewidth = 1) +
+  geom_vline(xintercept = theta, linetype = "dashed", color = "black", linewidth = 1) +
+  facet_wrap(~method, scales = "free") +
+  labs(
+    title = "Sampling Distributions with Theoretical Densities",
+    subtitle = paste("n =", n, ", θ =", theta, ",", n_sim, "simulations"),
+    x = "Estimated θ",
+    y = "Density"
+  ) +
+  theme_minimal()
+
+```
+
+
+(d) Find a modification of the MLE that renders it unbiased.
+
+    We previously found that the maximum likelihood estimator of \( \theta \) is given by
+    \[
+    \hat{\theta}_{\text{MLE}} = X_{(n)} = \max\{X_1, X_2, \ldots, X_n\},
+    \]
+    where \( X_1, \ldots, X_n \) are i.i.d. from the uniform distribution on \( [0, \theta] \). In part (c), we computed the expectation of \( X_{(n)} \) and found that
+    \[
+    \mathbb{E}[X_{(n)}] = \frac{n\theta}{n+1}.
+    \]
+    This shows that the MLE is a biased estimator of \( \theta \), with a negative bias of \( -\frac{\theta}{n+1} \).
+    
+    To correct the bias, we seek a modified estimator of the form
+    \[
+    \hat{\theta}_{\text{unbiased}} = c_n \cdot X_{(n)},
+    \]
+    where \( c_n \) is a constant depending on \( n \), chosen such that
+    \[
+    \mathbb{E}[\hat{\theta}_{\text{unbiased}}] = \theta.
+    \]
+    
+    Using the linearity of expectation:
+    \[
+    \mathbb{E}[c_n \cdot X_{(n)}] = c_n \cdot \mathbb{E}[X_{(n)}] = c_n \cdot \frac{n\theta}{n+1}.
+    \]
+    We want this to equal \( \theta \), so we solve:
+    \[
+    c_n \cdot \frac{n\theta}{n+1} = \theta \quad \Rightarrow \quad c_n = \frac{n+1}{n}.
+    \]
+    
+    Therefore, the unbiased estimator is
+    \[
+    \hat{\theta}_{\text{unbiased}} = \frac{n+1}{n} \cdot X_{(n)}.
+    \]
+    
+    We verify its unbiasedness by computing its expectation:
+    \[
+    \mathbb{E}\left[\hat{\theta}_{\text{unbiased}}\right] = \frac{n+1}{n} \cdot \mathbb{E}[X_{(n)}] = \frac{n+1}{n} \cdot \frac{n\theta}{n+1} = \theta.
+    \]
+    
+    This estimator is unbiased and based on the maximum order statistic. It is a scaled version of the MLE that compensates exactly for the bias. Moreover, since \( X_{(n)} \to \theta \) in probability as \( n \to \infty \), this unbiased estimator is also consistent.
+
+
+### Estimating the Edge of the Board
+To better understand the trade-offs between different estimators, we use a toy example involving a dartboard.
+
+We model dart throws as being uniformly distributed over an interval \( [0, \theta] \). The true maximum possible distance is unknown — that’s \( \theta \), and our goal is to estimate it.
+
+Each dart-throwing session consists of \( n \) independent throws from \( \text{Uniform}(0, \theta) \). Based on these observed locations, we estimate \( \theta \) using:
+
+- **MLE**: \( \max(X_i) \)
+- **MOM**: \( 2 \bar{X} \)
+- **Unbiased MLE**: \( \frac{n+1}{n} \max(X_i) \)
+
+We repeat this process 1,000 times for each sample size \( n \in \{5, 10, 20, 50\} \), and compare the **bias**, **variance**, and **mean squared error** (MSE) of the estimators.
+
+The results show how these estimators behave as we gather more dart throws (i.e., increase \( n \)).
+
+```{r}
+set.seed(123)
+theta <- 10
+n_sim <- 1000
+sample_sizes <- c(5, 10, 20, 50)
+
+# Initialize result container
+results <- data.frame()
+
+for (n in sample_sizes) {
+  mle_vals <- numeric(n_sim)
+  mom_vals <- numeric(n_sim)
+  unbiased_mle_vals <- numeric(n_sim)
+  
+  for (i in 1:n_sim) {
+    x <- runif(n, 0, theta)
+    mle_vals[i] <- max(x)
+    mom_vals[i] <- 2 * mean(x)
+    unbiased_mle_vals[i] <- (n + 1)/n * max(x)
+  }
+  
+  temp_df <- data.frame(
+    Estimator = rep(c("MLE", "MOM", "Unbiased MLE"), each = n_sim),
+    Estimate = c(mle_vals, mom_vals, unbiased_mle_vals),
+    n = n
+  )
+  
+  results <- rbind(results, temp_df)
+}
+
+# Summarize results
+library(dplyr)
+metrics_df <- results %>%
+  group_by(n, Estimator) %>%
+  summarise(
+    Bias = mean(Estimate) - theta,
+    Variance = var(Estimate),
+    MSE = mean((Estimate - theta)^2),
+    .groups = "drop"
+  ) %>%
+  tidyr::pivot_longer(cols = c(Bias, Variance, MSE), names_to = "Metric", values_to = "Value")
+
+# Plot metrics vs. sample size
+library(ggplot2)
+ggplot(metrics_df, aes(x = n, y = Value, color = Estimator)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  facet_wrap(~Metric, scales = "free_y") +
+  labs(
+    title = "Estimator Performance Across Sample Sizes",
+    subtitle = paste("θ =", theta, ",", n_sim, "simulations per sample size"),
+    x = "Sample Size (n)",
+    y = "Value"
+  ) +
+  theme_minimal()
+
+```
+
+### Comparing Estimators with Fixed Sample Size
+
+Each dart throw represents one observation drawn from this uniform distribution — that is, a random distance from the origin to a point on the dartboard. For each sample of size \( n = 100 \) dart throws, we estimate \( \theta \) using:
+
+- **MLE**: \( \hat{\theta}_{\text{MLE}} = \max(X_1, \dots, X_n) \)
+- **Method of Moments (MOM)**: \( \hat{\theta}_{\text{MOM}} = 2 \bar{X} \)
+- **Unbiased MLE**: \( \hat{\theta}_{\text{unbiased}} = \frac{n+1}{n} \cdot \max(X_1, \dots, X_n) \)
+
+We repeat this simulation 1,000 times to mimic 1,000 dart-throwing sessions. For each estimator, we compute:
+
+- **Bias**: How far the average estimate is from the true value of \( \theta \)
+- **Variance**: How much the estimates fluctuate across simulations
+- **Mean Squared Error (MSE)**: A combined measure of accuracy that accounts for both bias and variance
+
+We visualize the estimates for each estimator as a cloud of darts: each point represents one session's estimate. The dashed black line indicates the true value of \( \theta \), and the red diamond shows the average estimate (which reflects bias).
+
+This analogy provides a tangible view of how each estimator behaves when the sample size is fixed and relatively large.
+
+
+```{r}
+# Toy dart-throwing analogy for comparing estimators
+
+set.seed(123)
+theta <- 10
+n <- 100
+n_throws <- 1000
+
+mle_vals <- numeric(n_throws)
+mom_vals <- numeric(n_throws)
+unbiased_mle_vals <- numeric(n_throws)
+
+for (i in 1:n_throws) {
+  x <- runif(n, 0, theta)
+  mle_vals[i] <- max(x)
+  mom_vals[i] <- 2 * mean(x)
+  unbiased_mle_vals[i] <- (n + 1)/n * max(x)
+}
+
+# Create data frame
+dart_df <- data.frame(
+  Estimate = c(mle_vals, mom_vals, unbiased_mle_vals),
+  Estimator = factor(rep(c("MLE", "MOM", "Unbiased MLE"), each = n_throws))
+)
+
+# Calculate stats
+library(dplyr)
+stats_df <- dart_df %>%
+  group_by(Estimator) %>%
+  summarise(
+    Mean = mean(Estimate),
+    Bias = mean(Estimate) - theta,
+    Variance = var(Estimate),
+    MSE = mean((Estimate - theta)^2)
+  )
+
+# Print stats table
+knitr::kable(stats_df, digits = 3, caption = "Bias, Variance, and MSE for Each Estimator (Dartboard Analogy)")
+
+# Visualize "dart throws"
+ggplot(dart_df, aes(x = Estimator, y = Estimate, color = Estimator)) +
+  geom_jitter(width = 0.2, alpha = 0.7, size = 2) +
+  geom_hline(yintercept = theta, linetype = "dashed", color = "black", size = 1) +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 4, color = "red") +
+  labs(
+    title = "Dartboard Analogy: Estimator Accuracy",
+    subtitle = paste("Each dot = one sample estimate (n =", n, ", θ =", theta, ")"),
+    y = "Estimated θ",
+    x = ""
+  ) +
+  theme_minimal()
+
+```
